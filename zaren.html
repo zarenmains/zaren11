@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dünyanın Her Dilinde: Seni Seviyorum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+KR:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sky-deep: #060818;
+            --sky-midnight: #120d2b;
+            --sky-burgundy: #280c24;
+            --gold-glow: rgba(255, 214, 130, 0.72);
+            --rose-glow: rgba(255, 118, 168, 0.62);
+            --text-base: rgba(255, 232, 238, 0.86);
+            --card-bg: rgba(16, 12, 34, 0.78);
+            --card-border: rgba(255, 185, 145, 0.36);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Arabic', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: radial-gradient(ellipse at 50% 48%, var(--sky-burgundy) 0%, var(--sky-midnight) 46%, var(--sky-deep) 100%);
+            color: #ffffff;
+        }
+
+        /* Fare/Pointer cihazlarında varsayılan imleci gizle */
+        @media (pointer: fine) {
+            html, body, * {
+                cursor: none !important;
+            }
+        }
+
+        /* Arka plan büyülü aurora katmanı */
+        .night-aurora {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            background:
+                radial-gradient(circle at 28% 32%, rgba(124, 58, 237, 0.14) 0%, transparent 48%),
+                radial-gradient(circle at 72% 64%, rgba(244, 63, 94, 0.14) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.08) 0%, transparent 55%);
+            animation: auroraBreath 11s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraBreath {
+            0% { opacity: 0.75; }
+            100% { opacity: 1; }
+        }
+
+        /* Tam ekran ateşböcekleri, yıldızlar, gül yaprakları ve dilek fenerleri canvas'ı */
+        #garden-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Merkez sahne - Sabit ve kompakt kalp */
+        #heart-stage {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        #heart-container {
+            position: relative;
+            width: 0;
+            height: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.65s ease;
+        }
+
+        #heart-container.heart-ready {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Açılış Sekansı Katmanı */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            pointer-events: none;
+            padding: 20px;
+            text-align: center;
+        }
+
+        #intro-guzelim {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(1.85rem, 5.2vw, 3.6rem);
+            color: #fff8ee;
+            letter-spacing: 0.02em;
+            text-shadow:
+                0 0 14px rgba(255, 198, 125, 0.9),
+                0 0 32px rgba(255, 92, 148, 0.8),
+                0 0 56px rgba(255, 75, 130, 0.5);
+            opacity: 0;
+            transition: opacity 0.9s ease-in-out;
+        }
+
+        /* Hızlı dil geçişi - Hiçbir opaklık veya geçiş animasyonu yok */
+        #rapid-flash-word {
+            display: none;
+            font-family: 'Plus Jakarta Sans', 'Noto Sans', 'Noto Sans JP', 'Noto Sans KR', 'Noto Sans SC', 'Noto Sans Arabic', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.7rem, 4.8vw, 3.3rem);
+            color: #ffffff;
+            opacity: 1 !important;
+            transition: none !important;
+            animation: none !important;
+            text-shadow:
+                0 0 12px rgba(255, 210, 140, 0.9),
+                0 0 28px rgba(255, 95, 150, 0.75);
+        }
+
+        /* Merkezdeki Türkçe "Seni Seviyorum" */
+        .center-phrase {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-size: clamp(1.15rem, 2.3vw, 1.7rem);
+            color: #fff8ee;
+            text-shadow:
+                0 0 10px rgba(255, 196, 120, 0.85),
+                0 0 24px rgba(255, 94, 148, 0.78),
+                0 0 42px rgba(255, 75, 130, 0.45);
+            letter-spacing: 0.02em;
+            padding: 6px 14px;
+            border-radius: 999px;
+            z-index: 25;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.28s ease;
+        }
+
+        .center-phrase:hover {
+            transform: translate(-50%, -50%) scale(1.08);
+            text-shadow:
+                0 0 14px #ffffff,
+                0 0 28px rgba(255, 206, 115, 0.95),
+                0 0 46px rgba(255, 85, 145, 0.85);
+        }
+
+        /* Kalp halkalarındaki diller */
+        .lang-word {
+            position: absolute;
+            white-space: nowrap;
+            color: var(--text-base);
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            padding: 2px 5px;
+            border-radius: 6px;
+            z-index: 15;
+            opacity: 1;
+            transition: color 0.25s ease, text-shadow 0.25s ease, background-color 0.25s ease, filter 0.25s ease;
+            will-change: color, text-shadow;
+        }
+
+        .lang-word.active-highlight {
+            color: #ffffff !important;
+            z-index: 30 !important;
+            background-color: rgba(255, 224, 178, 0.14);
+            text-shadow:
+                0 0 8px #ffffff,
+                0 0 18px rgba(255, 205, 120, 0.95),
+                0 0 30px rgba(255, 92, 148, 0.85) !important;
+        }
+
+        .lang-word.dimmed {
+            color: rgba(255, 225, 235, 0.35);
+        }
+
+        /* Buzlu cam dil bilgi kartı */
+        #lang-tooltip {
+            position: fixed;
+            top: 22px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-6px) scale(0.96);
+            z-index: 40;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        #lang-tooltip.visible {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0) scale(1);
+        }
+
+        .tooltip-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 10px 20px;
+            text-align: center;
+            min-width: 210px;
+            max-width: 90vw;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 240, 220, 0.16);
+        }
+
+        .tt-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: 2px;
+        }
+
+        .tt-flag {
+            font-size: 1rem;
+        }
+
+        .tt-lang {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #fcd34d;
+        }
+
+        .tt-phrase {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 2px 0;
+        }
+
+        .tt-pron {
+            font-size: 0.74rem;
+            font-style: italic;
+            color: rgba(255, 228, 235, 0.8);
+        }
+
+        /* Özel pembe-altın kalp imleci */
+        #custom-heart-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 28px;
+            height: 28px;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0;
+            will-change: transform, opacity;
+            transition: opacity 0.2s ease;
+            filter: drop-shadow(0 0 8px rgba(255, 105, 165, 0.85)) drop-shadow(0 0 14px rgba(255, 210, 125, 0.65));
+        }
+
+        #custom-heart-cursor svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease;
+        }
+
+        #custom-heart-cursor.hovering svg {
+            transform: scale(1.32) rotate(-10deg);
+            filter: drop-shadow(0 0 12px rgba(255, 215, 130, 1)) drop-shadow(0 0 20px rgba(255, 85, 150, 0.95));
+        }
+
+        @media (pointer: coarse) {
+            #custom-heart-cursor {
+                display: none !important;
+            }
+        }
+
+        /* İmleç hareket izi parçacıkları */
+        .cursor-trail-sparkle {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 9998;
+            font-size: 12px;
+            line-height: 1;
+            will-change: transform, opacity;
+            animation: trailDrift 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes trailDrift {
+            0% {
+                opacity: 0.95;
+                transform: translate3d(var(--sx), var(--sy), 0) scale(0.85) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate3d(calc(var(--sx) + var(--dx)), calc(var(--sy) + var(--dy)), 0) scale(0.35) rotate(var(--rot));
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="night-aurora"></div>
+    <canvas id="garden-canvas"></canvas>
+
+    <!-- Özel Pembe-Altın Kalp Mouse İmleci -->
+    <div id="custom-heart-cursor" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="pinkGoldHeart" x1="3" y1="4" x2="29" y2="28" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FFE29A" />
+                    <stop offset="45%" stop-color="#FF7EB3" />
+                    <stop offset="100%" stop-color="#FF2E7E" />
+                </linearGradient>
+            </defs>
+            <path d="M16 28.2C15.5 28.2 15 28 14.6 27.6C9.1 22.7 3.5 17.6 3.5 11.4C3.5 7.2 6.8 4 10.9 4C13.2 4 15.3 5.1 16 6.7C16.7 5.1 18.8 4 21.1 4C25.2 4 28.5 7.2 28.5 11.4C28.5 17.6 22.9 22.7 17.4 27.6C17 28 16.5 28.2 16 28.2Z" fill="url(#pinkGoldHeart)" stroke="#FFF5E4" stroke-width="1.3"/>
+        </svg>
+    </div>
+
+    <!-- Dil Bilgi Kartı -->
+    <div id="lang-tooltip" role="status" aria-live="polite">
+        <div class="tooltip-card">
+            <div class="tt-header">
+                <span id="tt-flag" class="tt-flag">🇹🇷</span>
+                <span id="tt-lang" class="tt-lang">Türkçe</span>
+            </div>
+            <div id="tt-phrase" class="tt-phrase">Seni Seviyorum</div>
+            <div id="tt-pron" class="tt-pron">Okunuşu: Se-ni Se-vi-yo-rum</div>
+        </div>
+    </div>
+
+    <!-- Açılış Sekansı: "Seni Seviyorum Güzelim" ve Hızlı Diller -->
+    <div id="intro-overlay" aria-live="polite">
+        <div id="intro-guzelim">Seni Seviyorum Güzelim</div>
+        <div id="rapid-flash-word"></div>
+    </div>
+
+    <!-- Sabit ve Kompakt Kalp Formu -->
+    <main id="heart-stage">
+        <div id="heart-container"></div>
+    </main>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // 64 Dilde "Seni Seviyorum"
+            const LANGUAGES = [
+                { lang: "İngilizce", phrase: "I Love You", pron: "Ay Lav Yu", flag: "🇬🇧" },
+                { lang: "İspanyolca", phrase: "Te Amo", pron: "Te A-mo", flag: "🇪🇸" },
+                { lang: "Fransızca", phrase: "Je t'aime", pron: "Jö Tem", flag: "🇫🇷" },
+                { lang: "İtalyanca", phrase: "Ti amo", pron: "Ti A-mo", flag: "🇮🇹" },
+                { lang: "Almanca", phrase: "Ich liebe dich", pron: "İh Li-be Dih", flag: "🇩🇪" },
+                { lang: "Portekizce", phrase: "Eu te amo", pron: "Eu Te A-mu", flag: "🇵🇹" },
+                { lang: "Rusça", phrase: "Я тебя люблю", pron: "Ya Teb-ya Lyub-lyu", flag: "🇷🇺" },
+                { lang: "Japonca", phrase: "愛してる", pron: "A-i-şi-te-ru", flag: "🇯🇵" },
+                { lang: "Korece", phrase: "사랑해", pron: "Sa-rang-he", flag: "🇰🇷" },
+                { lang: "Çince", phrase: "我爱你", pron: "Vo Ay Ni", flag: "🇨🇳" },
+                { lang: "Arapça", phrase: "أحبك", pron: "U-hib-buk", flag: "🇸🇦" },
+                { lang: "Azerbaycanca", phrase: "Mən səni sevirəm", pron: "Men Se-ni Se-vi-rem", flag: "🇦🇿" },
+                { lang: "Yunanca", phrase: "Σ' αγαπώ", pron: "S'a-ga-po", flag: "🇬🇷" },
+                { lang: "Hollandaca", phrase: "Ik hou van jou", pron: "İk Hau Van Yau", flag: "🇳🇱" },
+                { lang: "İsveççe", phrase: "Jag älskar dig", pron: "Yag Els-kar Dey", flag: "🇸🇪" },
+                { lang: "Norveççe", phrase: "Jeg elsker deg", pron: "Yay Els-ker Dey", flag: "🇳🇴" },
+                { lang: "Fince", phrase: "Minä rakastan sinua", pron: "Mi-ne Ra-kas-tan Si-nu-a", flag: "🇫🇮" },
+                { lang: "Danca", phrase: "Jeg elsker dig", pron: "Yay Els-ka Day", flag: "🇩🇰" },
+                { lang: "Lehçe", phrase: "Kocham Cię", pron: "Ko-ham Çye", flag: "🇵🇱" },
+                { lang: "Ukraynaca", phrase: "Я тебе кохаю", pron: "Ya Te-be Ko-ha-yu", flag: "🇺🇦" },
+                { lang: "Hintçe", phrase: "मैं तुमसे प्यार करता हूँ", pron: "Mey Tum-se Pyar Kar-ta Hun", flag: "🇮🇳" },
+                { lang: "Farsça", phrase: "دوستت دارم", pron: "Dus-tet Da-ram", flag: "🇮🇷" },
+                { lang: "İbranice", phrase: "אני אוהב אותך", pron: "A-ni O-hev Ot-ha", flag: "🇮🇱" },
+                { lang: "Tayca", phrase: "ฉันรักคุณ", pron: "Çan Rak Kun", flag: "🇹🇭" },
+                { lang: "Vietnamca", phrase: "Anh yêu em", pron: "An Yeu Em", flag: "🇻🇳" },
+                { lang: "Endonezce", phrase: "Aku cinta kamu", pron: "A-ku Çin-ta Ka-mu", flag: "🇮🇩" },
+                { lang: "Malayca", phrase: "Saya cinta padamu", pron: "Sa-ya Çin-ta Pa-da-mu", flag: "🇲🇾" },
+                { lang: "Tagalogca", phrase: "Mahal kita", pron: "Ma-hal Ki-ta", flag: "🇵🇭" },
+                { lang: "Svahili", phrase: "Nakupenda", pron: "Na-ku-pen-da", flag: "🇰🇪" },
+                { lang: "Zuluca", phrase: "Ngiyakuthanda", pron: "Ngi-ya-ku-tan-da", flag: "🇿🇦" },
+                { lang: "Kazakça", phrase: "Мен сені жақсы көремін", pron: "Men Se-ni Jak-sı Kö-re-min", flag: "🇰🇿" },
+                { lang: "Özbekçe", phrase: "Men seni sevaman", pron: "Men Se-ni Se-va-man", flag: "🇺🇿" },
+                { lang: "Kırgızca", phrase: "Мен сени сүйөм", pron: "Men Se-ni Sü-yöm", flag: "🇰🇬" },
+                { lang: "Türkmence", phrase: "Men seni söýýärin", pron: "Men Se-ni Söy-yä-rin", flag: "🇹🇲" },
+                { lang: "Gürcüce", phrase: "მიყვარხარ", pron: "Mik-var-har", flag: "🇬🇪" },
+                { lang: "Ermenice", phrase: "Ես քեզ սիրում եմ", pron: "Yes Kez Si-rum Em", flag: "🇦🇲" },
+                { lang: "Çekçe", phrase: "Miluji tě", pron: "Mi-lu-yi Tye", flag: "🇨🇿" },
+                { lang: "Slovakça", phrase: "Ľúbim ťa", pron: "Lyu-bim Tya", flag: "🇸🇰" },
+                { lang: "Macarca", phrase: "Szeretlek", pron: "Se-ret-lek", flag: "🇭🇺" },
+                { lang: "Rumence", phrase: "Te iubesc", pron: "Te Yu-besk", flag: "🇷🇴" },
+                { lang: "Bulgarca", phrase: "Обичам те", pron: "O-bi-çam Te", flag: "🇧🇬" },
+                { lang: "Sırpça", phrase: "Волим те", pron: "Vo-lim Te", flag: "🇷🇸" },
+                { lang: "Hırvatça", phrase: "Volim te", pron: "Vo-lim Te", flag: "🇭🇷" },
+                { lang: "Arnavutça", phrase: "Të dua", pron: "Tı Du-a", flag: "🇦🇱" },
+                { lang: "Boşnakça", phrase: "Volim te", pron: "Vo-lim Te", flag: "🇧🇦" },
+                { lang: "İrlandaca", phrase: "Grá mo chroí thú", pron: "Gra Mo Hri Hu", flag: "🇮🇪" },
+                { lang: "İskoçça", phrase: "Tha gaol agam ort", pron: "Ha Gıl A-gam Ort", flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿" },
+                { lang: "Galce", phrase: "Rwy'n dy garu di", pron: "Ruyn Dı Ga-ri Di", flag: "🏴󠁧󠁢󠁷󠁬󠁳󠁿" },
+                { lang: "İzlandaca", phrase: "Ég elska þig", pron: "Yeg Els-ka Tig", flag: "🇮🇸" },
+                { lang: "Estonca", phrase: "Ma armastan sind", pron: "Ma Ar-mas-tan Sind", flag: "🇪🇪" },
+                { lang: "Letonca", phrase: "Es tevi mīlu", pron: "Es Te-vi Mi-lu", flag: "🇱🇻" },
+                { lang: "Litvanca", phrase: "Aš tave myliu", pron: "Aş Ta-ve Mi-lyu", flag: "🇱🇹" },
+                { lang: "Katalanca", phrase: "T'estimo", pron: "Tes-ti-mo", flag: "🇪🇸" },
+                { lang: "Baskça", phrase: "Maite zaitut", pron: "May-te Say-tut", flag: "🇪🇸" },
+                { lang: "Latince", phrase: "Te amo", pron: "Te A-mo", flag: "🏛️" },
+                { lang: "Hawaii Dili", phrase: "Aloha wau iā ʻoe", pron: "A-lo-ha Vau İ-a O-e", flag: "🌺" },
+                { lang: "Maorice", phrase: "Aroha ahau ki a koe", pron: "A-ro-ha A-hau Ki A Ko-e", flag: "🇳🇿" },
+                { lang: "Moğolca", phrase: "Би чамд хайртай", pron: "Bi Çamd Hayr-tay", flag: "🇲🇳" },
+                { lang: "Bengalce", phrase: "আমি তোমায় ভালোবাসি", pron: "A-mi To-may Bha-lo-ba-şi", flag: "🇧🇩" },
+                { lang: "Urduca", phrase: "میں تم سے پیار کرتا ہوں", pron: "Mey Tum Se Pyar Kar-ta Hun", flag: "🇵🇰" },
+                { lang: "Tamilce", phrase: "நான் உன்னை காதலிக்கிறேன்", pron: "Nan Un-nay Ka-da-lik-ki-ren", flag: "🇮🇳" },
+                { lang: "Amharca", phrase: "እወድሻለሁ", pron: "I-wed-di-şa-le-hu", flag: "🇪🇹" },
+                { lang: "Esperanto", phrase: "Mi amas vin", pron: "Mi A-mas Vin", flag: "🌍" },
+                { lang: "Kürtçe", phrase: "Ez ji te hez dikim", pron: "Ez Ji Te Hez Di-kim", flag: "☀️" }
+            ];
+
+            const heartContainer = document.getElementById("heart-container");
+            const heartStage = document.getElementById("heart-stage");
+            const introOverlay = document.getElementById("intro-overlay");
+            const introGuzelim = document.getElementById("intro-guzelim");
+            const rapidFlashWord = document.getElementById("rapid-flash-word");
+            const tooltip = document.getElementById("lang-tooltip");
+            const ttFlag = document.getElementById("tt-flag");
+            const ttLang = document.getElementById("tt-lang");
+            const ttPhrase = document.getElementById("tt-phrase");
+            const ttPron = document.getElementById("tt-pron");
+            const customCursor = document.getElementById("custom-heart-cursor");
+            const canvas = document.getElementById("garden-canvas");
+            const ctx = canvas.getContext("2d");
+
+            let wordNodes = [];
+            let activeIndex = -1;
+            let heartRevealed = false;
+            let width = 0;
+            let height = 0;
+            let dpr = 1;
+
+            // Arka plan & dilek feneri dizileri
+            let stars = [];
+            let fireflies = [];
+            let petals = [];
+            let lanterns = [];
+
+            /**
+             * Parametrik Kalp Eğrisi
+             * x(t) = 16 * sin^3(t)
+             * y(t) = -(13 * cos(t) - 5 * cos(2t) - 2 * cos(3t) - cos(4t))
+             */
+            function getHeartPoint(t, scale) {
+                const x = 16 * Math.pow(Math.sin(t), 3);
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+                return { x: x * scale, y: y * scale };
+            }
+
+            /**
+             * Kompakt, sabit ve çakışmasız kalp yerleşimini oluştur
+             */
+            function buildHeart() {
+                heartContainer.innerHTML = "";
+                wordNodes = [];
+                activeIndex = -1;
+
+                const vw = window.innerWidth;
+                const vh = window.innerHeight;
+                const minDim = Math.min(vw, vh);
+
+                // Masaüstünde max ~225px yarıçap, mobilde ekran genişliğine uyumlu kompakt ölçek
+                const outerRadius = Math.min(minDim * 0.36, 225);
+                const baseScale = outerRadius / 16.5;
+
+                // Merkezdeki Türkçe "Seni Seviyorum"
+                const centerEl = document.createElement("div");
+                centerEl.className = "center-phrase";
+                centerEl.textContent = "Seni Seviyorum";
+                centerEl.style.left = "0px";
+                centerEl.style.top = `${-baseScale * 1.1}px`;
+
+                const centerInfo = {
+                    lang: "Türkçe (Kalbin Merkezi)",
+                    phrase: "Seni Seviyorum ❤️",
+                    pron: "Se-ni Se-vi-yo-rum",
+                    flag: "🇹🇷"
+                };
+
+                centerEl.addEventListener("mouseenter", () => {
+                    showTooltip(centerInfo);
+                    setCursorHover(true);
+                });
+                centerEl.addEventListener("mouseleave", () => {
+                    hideTooltip();
+                    setCursorHover(false);
+                });
+                centerEl.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    showTooltip(centerInfo);
+                    spawnWishLantern(e.clientX || vw / 2, e.clientY || vh / 2);
+                });
+
+                heartContainer.appendChild(centerEl);
+
+                // 3 eş merkezli kalp halkası: 14 + 22 + 28 = 64 dil
+                const isMobile = vw < 640;
+                const rings = [
+                    { count: 14, scaleMult: 0.48, fontSize: isMobile ? 8.2 : 10.2, phaseOffset: 0.08 },
+                    { count: 22, scaleMult: 0.74, fontSize: isMobile ? 9.0 : 11.2, phaseOffset: 0.22 },
+                    { count: 28, scaleMult: 1.00, fontSize: isMobile ? 9.8 : 12.2, phaseOffset: 0.36 }
+                ];
+
+                let langIdx = 0;
+
+                rings.forEach((ring, rIdx) => {
+                    for (let i = 0; i < ring.count; i++) {
+                        if (langIdx >= LANGUAGES.length) break;
+
+                        const item = LANGUAGES[langIdx];
+                        // Tepe çentiği ve alt sivri uçta yığılmayı önleyen dengeli açı dağılımı
+                        const rawT = ((i + 0.5) / ring.count) * Math.PI * 2 + ring.phaseOffset;
+                        const pt = getHeartPoint(rawT, baseScale * ring.scaleMult);
+
+                        const el = document.createElement("span");
+                        el.className = "lang-word";
+                        el.textContent = item.phrase;
+                        el.style.fontSize = `${ring.fontSize}px`;
+                        el.style.left = `${pt.x.toFixed(1)}px`;
+                        el.style.top = `${pt.y.toFixed(1)}px`;
+
+                        const tilt = Math.sin(rawT) * 5;
+                        el.style.transform = `translate(-50%, -50%) rotate(${tilt.toFixed(1)}deg)`;
+
+                        const currentIdx = langIdx;
+
+                        el.addEventListener("mouseenter", () => {
+                            highlightWord(currentIdx);
+                            showTooltip(item);
+                            setCursorHover(true);
+                        });
+
+                        el.addEventListener("mouseleave", () => {
+                            if (activeIndex === currentIdx) {
+                                clearHighlight();
+                                hideTooltip();
+                            }
+                            setCursorHover(false);
+                        });
+
+                        el.addEventListener("click", (e) => {
+                            e.stopPropagation();
+                            highlightWord(currentIdx);
+                            showTooltip(item);
+                            const rect = el.getBoundingClientRect();
+                            spawnWishLantern(rect.left + rect.width / 2, rect.top + rect.height / 2);
+                        });
+
+                        heartContainer.appendChild(el);
+                        wordNodes.push({
+                            el,
+                            x: pt.x,
+                            y: pt.y,
+                            t: rawT,
+                            ringIdx: rIdx
+                        });
+
+                        langIdx++;
+                    }
+                });
+            }
+
+            function showTooltip(item) {
+                ttFlag.textContent = item.flag;
+                ttLang.textContent = item.lang;
+                ttPhrase.textContent = item.phrase;
+                ttPron.textContent = `Okunuşu: ${item.pron}`;
+                tooltip.classList.add("visible");
+            }
+
+            function hideTooltip() {
+                tooltip.classList.remove("visible");
+            }
+
+            function highlightWord(index) {
+                activeIndex = index;
+                for (let i = 0; i < wordNodes.length; i++) {
+                    const node = wordNodes[i];
+                    if (i === index) {
+                        node.el.classList.add("active-highlight");
+                        node.el.classList.remove("dimmed");
+                    } else {
+                        node.el.classList.remove("active-highlight");
+                        node.el.classList.add("dimmed");
+                    }
+                }
+            }
+
+            function clearHighlight() {
+                activeIndex = -1;
+                for (let i = 0; i < wordNodes.length; i++) {
+                    wordNodes[i].el.classList.remove("active-highlight", "dimmed");
+                }
+            }
+
+            /**
+             * Kelimeler üzerinden geçen yumuşak altın-pembe ışık dalgası (kalp atışı olmadan)
+             */
+            function updateShimmerWave(timeSec) {
+                for (let i = 0; i < wordNodes.length; i++) {
+                    const node = wordNodes[i];
+                    if (i === activeIndex) continue;
+
+                    // Çapraz ilerleyen yumuşak ışık dalgası
+                    const wavePhase = (node.x * 0.015) + (node.y * 0.012) - (timeSec * 1.9);
+                    const wave = (Math.sin(wavePhase) + 1) * 0.5; // 0..1
+                    const eased = wave * wave * (3 - 2 * wave);
+
+                    const r = 255;
+                    const g = Math.round(212 + eased * 32);
+                    const b = Math.round(226 - eased * 44);
+                    const alpha = (0.76 + eased * 0.24).toFixed(2);
+                    const glowBlur = Math.round(6 + eased * 12);
+                    const glowAlpha = (0.22 + eased * 0.52).toFixed(2);
+
+                    node.el.style.color = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+                    node.el.style.textShadow = `0 0 ${glowBlur}px rgba(255, 198, 130, ${glowAlpha})`;
+                }
+            }
+
+            /**
+             * Büyülü Gece Bahçesi Canvas Başlatma
+             */
+            function initGardenCanvas() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                // Parıldayan arka plan yıldızları
+                const starCount = Math.min(110, Math.floor((width * height) / 11000));
+                stars = Array.from({ length: starCount }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: Math.random() * 1.4 + 0.4,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: 0.8 + Math.random() * 1.6,
+                    tint: Math.random() < 0.35 ? "255, 224, 178" : "235, 240, 255"
+                }));
+
+                // Altın ve gül-altın ateşböcekleri
+                const fireflyCount = Math.min(46, Math.max(22, Math.floor((width * height) / 26000)));
+                fireflies = Array.from({ length: fireflyCount }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.38,
+                    vy: (Math.random() - 0.5) * 0.32 - 0.06,
+                    r: Math.random() * 2.2 + 1.4,
+                    phase: Math.random() * Math.PI * 2,
+                    pulseSpeed: 1.2 + Math.random() * 1.8,
+                    isRoseGold: Math.random() < 0.42
+                }));
+
+                // Yavaşça süzülen gül yaprakları
+                const petalCount = Math.min(24, Math.max(12, Math.floor(width / 55)));
+                petals = Array.from({ length: petalCount }, () => createPetal(true));
+            }
+
+            function createPetal(randomY) {
+                return {
+                    x: Math.random() * width,
+                    y: randomY ? Math.random() * height : -20,
+                    size: 5 + Math.random() * 5.5,
+                    speedY: 0.32 + Math.random() * 0.45,
+                    swayAmp: 0.4 + Math.random() * 0.6,
+                    swayFreq: 0.7 + Math.random() * 0.9,
+                    rot: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.025,
+                    phase: Math.random() * Math.PI * 2,
+                    alpha: 0.35 + Math.random() * 0.35
+                };
+            }
+
+            /**
+             * Gökyüzüne Yükselen Dilek Feneri
+             */
+            function spawnWishLantern(x, y) {
+                lanterns.push({
+                    x,
+                    y,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: -(0.85 + Math.random() * 0.55),
+                    scale: 0.75 + Math.random() * 0.35,
+                    swayPhase: Math.random() * Math.PI * 2,
+                    alpha: 1,
+                    life: 0,
+                    maxLife: 240 + Math.random() * 90
+                });
+            }
+
+            function drawPetal(p, timeSec) {
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot + Math.sin(timeSec + p.phase) * 0.3);
+
+                const grad = ctx.createRadialGradient(0, 0, 1, 0, 0, p.size);
+                grad.addColorStop(0, `rgba(255, 165, 195, ${p.alpha})`);
+                grad.addColorStop(1, `rgba(190, 45, 95, ${p.alpha * 0.7})`);
+
+                ctx.fillStyle = grad;
+                ctx.beginPath();
+                ctx.moveTo(0, -p.size);
+                ctx.bezierCurveTo(p.size * 0.85, -p.size * 0.4, p.size * 0.75, p.size * 0.7, 0, p.size);
+                ctx.bezierCurveTo(-p.size * 0.75, p.size * 0.7, -p.size * 0.85, -p.size * 0.4, 0, -p.size);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawLantern(l, timeSec) {
+                ctx.save();
+                ctx.translate(l.x, l.y);
+                ctx.scale(l.scale, l.scale);
+                ctx.globalAlpha = Math.max(0, l.alpha);
+
+                // Dış sıcak ışık halesi
+                const halo = ctx.createRadialGradient(0, 0, 2, 0, 0, 36);
+                halo.addColorStop(0, "rgba(255, 224, 145, 0.55)");
+                halo.addColorStop(0.5, "rgba(255, 145, 90, 0.2)");
+                halo.addColorStop(1, "rgba(255, 120, 80, 0)");
+                ctx.fillStyle = halo;
+                ctx.beginPath();
+                ctx.arc(0, 0, 36, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Dilek feneri gövdesi
+                const w = 15;
+                const h = 21;
+                const bodyGrad = ctx.createLinearGradient(0, -h / 2, 0, h / 2);
+                bodyGrad.addColorStop(0, "#ff9e5e");
+                bodyGrad.addColorStop(0.55, "#ffd27d");
+                bodyGrad.addColorStop(1, "#fff6d6");
+
+                ctx.fillStyle = bodyGrad;
+                ctx.beginPath();
+                ctx.moveTo(-w * 0.45, -h / 2);
+                ctx.quadraticCurveTo(-w * 0.65, 0, -w * 0.35, h / 2);
+                ctx.lineTo(w * 0.35, h / 2);
+                ctx.quadraticCurveTo(w * 0.65, 0, w * 0.45, -h / 2);
+                ctx.closePath();
+                ctx.fill();
+
+                // İç alev titremesi
+                const flicker = 0.85 + Math.sin(timeSec * 14 + l.swayPhase) * 0.15;
+                ctx.fillStyle = `rgba(255, 250, 220, ${0.9 * flicker})`;
+                ctx.beginPath();
+                ctx.arc(0, h * 0.28, 3.2 * flicker, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            function renderLoop(timestamp) {
+                const timeSec = timestamp * 0.001;
+
+                ctx.clearRect(0, 0, width, height);
+
+                // 1. Yıldızlar
+                for (let i = 0; i < stars.length; i++) {
+                    const s = stars[i];
+                    const twinkle = 0.28 + 0.72 * ((Math.sin(timeSec * s.speed + s.phase) + 1) * 0.5);
+                    ctx.fillStyle = `rgba(${s.tint}, ${twinkle.toFixed(3)})`;
+                    ctx.beginPath();
+                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // 2. Gül yaprakları
+                for (let i = 0; i < petals.length; i++) {
+                    const p = petals[i];
+                    p.y += p.speedY;
+                    p.x += Math.sin(timeSec * p.swayFreq + p.phase) * p.swayAmp;
+                    p.rot += p.rotSpeed;
+
+                    if (p.y > height + 24) {
+                        petals[i] = createPetal(false);
+                    }
+                    drawPetal(p, timeSec);
+                }
+
+                // 3. Ateşböcekleri
+                for (let i = 0; i < fireflies.length; i++) {
+                    const f = fireflies[i];
+                    f.x += f.vx + Math.sin(timeSec * 0.8 + f.phase) * 0.22;
+                    f.y += f.vy + Math.cos(timeSec * 0.7 + f.phase) * 0.18;
+
+                    if (f.x < -20) f.x = width + 20;
+                    if (f.x > width + 20) f.x = -20;
+                    if (f.y < -20) f.y = height + 20;
+                    if (f.y > height + 20) f.y = -20;
+
+                    const glow = 0.25 + 0.75 * ((Math.sin(timeSec * f.pulseSpeed + f.phase) + 1) * 0.5);
+                    const coreColor = f.isRoseGold ? `rgba(255, 175, 195, ${glow})` : `rgba(255, 226, 130, ${glow})`;
+                    const haloColor = f.isRoseGold ? `rgba(255, 120, 165, ${glow * 0.38})` : `rgba(255, 200, 95, ${glow * 0.38})`;
+
+                    const grad = ctx.createRadialGradient(f.x, f.y, 0.5, f.x, f.y, f.r * 5.2);
+                    grad.addColorStop(0, coreColor);
+                    grad.addColorStop(0.45, haloColor);
+                    grad.addColorStop(1, "rgba(255, 200, 120, 0)");
+
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(f.x, f.y, f.r * 5.2, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+
+                // 4. Yükselen Dilek Fenerleri
+                for (let i = lanterns.length - 1; i >= 0; i--) {
+                    const l = lanterns[i];
+                    l.life++;
+                    l.y += l.vy;
+                    l.x += l.vx + Math.sin(timeSec * 1.8 + l.swayPhase) * 0.35;
+
+                    if (l.life > l.maxLife * 0.65) {
+                        l.alpha = 1 - (l.life - l.maxLife * 0.65) / (l.maxLife * 0.35);
+                    }
+
+                    if (l.life >= l.maxLife || l.y < -60) {
+                        lanterns.splice(i, 1);
+                    } else {
+                        drawLantern(l, timeSec);
+                    }
+                }
+
+                // 5. Kalp kelimeleri üzerindeki yumuşak ışık dalgası
+                updateShimmerWave(timeSec);
+
+                requestAnimationFrame(renderLoop);
+            }
+
+            /**
+             * Özel Pembe-Altın Kalp Mouse İmleci & Işıltı İzi
+             */
+            let cursorVisible = false;
+            let lastSparkleTime = 0;
+            const SPARKLE_SYMBOLS = ["♥", "♡", "✦", "✧"];
+            const SPARKLE_COLORS = ["#ffd27d", "#ff85b3", "#ffe6a3", "#ff5c9c"];
+
+            function setCursorHover(isHovering) {
+                if (!customCursor) return;
+                if (isHovering) {
+                    customCursor.classList.add("hovering");
+                } else {
+                    customCursor.classList.remove("hovering");
+                }
+            }
+
+            function spawnCursorSparkle(x, y) {
+                const el = document.createElement("span");
+                el.className = "cursor-trail-sparkle";
+                el.textContent = SPARKLE_SYMBOLS[Math.floor(Math.random() * SPARKLE_SYMBOLS.length)];
+                el.style.color = SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)];
+                el.style.textShadow = "0 0 8px rgba(255, 190, 130, 0.85)";
+                el.style.fontSize = `${10 + Math.random() * 6}px`;
+
+                const dx = (Math.random() - 0.5) * 28;
+                const dy = -14 - Math.random() * 24;
+                const rot = (Math.random() - 0.5) * 70;
+
+                el.style.setProperty("--sx", `${x}px`);
+                el.style.setProperty("--sy", `${y}px`);
+                el.style.setProperty("--dx", `${dx}px`);
+                el.style.setProperty("--dy", `${dy}px`);
+                el.style.setProperty("--rot", `${rot}deg`);
+
+                document.body.appendChild(el);
+                setTimeout(() => {
+                    if (el.parentNode) el.parentNode.removeChild(el);
+                }, 860);
+            }
+
+            window.addEventListener("mousemove", (e) => {
+                if (customCursor) {
+                    if (!cursorVisible) {
+                        cursorVisible = true;
+                        customCursor.style.opacity = "1";
+                    }
+                    customCursor.style.transform = `translate3d(${e.clientX - 14}px, ${e.clientY - 14}px, 0)`;
+                }
+
+                const now = performance.now();
+                if (now - lastSparkleTime > 52) {
+                    lastSparkleTime = now;
+                    spawnCursorSparkle(e.clientX, e.clientY);
+                }
+            }, { passive: true });
+
+            document.addEventListener("mouseleave", () => {
+                if (customCursor) {
+                    cursorVisible = false;
+                    customCursor.style.opacity = "0";
+                }
+            });
+
+            // Ekrana tıklayınca / dokununca dilek feneri uçur
+            heartStage.addEventListener("click", (e) => {
+                clearHighlight();
+                hideTooltip();
+                spawnWishLantern(e.clientX, e.clientY);
+            });
+
+            // Yeniden boyutlandırma
+            let resizeTimer = null;
+            window.addEventListener("resize", () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    initGardenCanvas();
+                    buildHeart();
+                    if (heartRevealed) {
+                        heartContainer.classList.add("heart-ready");
+                    }
+                }, 140);
+            });
+
+            /**
+             * Açılış Sekansı:
+             * 1. "Seni Seviyorum Güzelim" opaklık 0 -> 100%
+             * 2. 1 saniye bekleme -> opaklık 100% -> 0%
+             * 3. Tüm dillerde "Seni Seviyorum" animasyonsuz, direkt ve hızlı şekilde peş peşe gösterim
+             * 4. Finalde sabit ve kompakt kalp formunun açılışı
+             */
+            function startOpeningSequence() {
+                // Bir sonraki karede opaklığı 0'dan 1'e (100%) geçir
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        introGuzelim.style.opacity = "1";
+                    });
+                });
+
+                // Opaklık 100% olduktan sonra 1 saniye bekle ve 0'a indir
+                const fadeInDuration = 900;
+                const stayDuration = 1000;
+                const fadeOutDuration = 750;
+
+                setTimeout(() => {
+                    introGuzelim.style.transition = `opacity ${fadeOutDuration}ms ease-in-out`;
+                    introGuzelim.style.opacity = "0";
+
+                    // Opaklık tamamen 0'a indiğinde hızlı dil geçişini başlat
+                    setTimeout(() => {
+                        introGuzelim.style.display = "none";
+                        runRapidLanguageFlash();
+                    }, fadeOutDuration + 40);
+                }, fadeInDuration + stayDuration);
+            }
+
+            function runRapidLanguageFlash() {
+                rapidFlashWord.style.display = "block";
+                rapidFlashWord.style.opacity = "1";
+
+                let idx = 0;
+                const stepMs = 52; // Hızlı ve okunaklı akış
+
+                // İlk dili anında göster (animasyon yok)
+                rapidFlashWord.textContent = LANGUAGES[0].phrase;
+                idx = 1;
+
+                const flashInterval = setInterval(() => {
+                    if (idx < LANGUAGES.length) {
+                        // Direkt yeni kelimeyi yaz, opaklık 0->1 geçişi olmadan anında görünür
+                        rapidFlashWord.textContent = LANGUAGES[idx].phrase;
+                        idx++;
+                    } else {
+                        clearInterval(flashInterval);
+                        rapidFlashWord.style.display = "none";
+                        introOverlay.style.display = "none";
+                        revealHeartFormation();
+                    }
+                }, stepMs);
+            }
+
+            function revealHeartFormation() {
+                heartRevealed = true;
+                heartContainer.classList.add("heart-ready");
+                // Kalp ortaya çıkarken gökyüzüne iki dilek feneri bırak
+                spawnWishLantern(window.innerWidth * 0.24, window.innerHeight * 0.78);
+                spawnWishLantern(window.innerWidth * 0.76, window.innerHeight * 0.82);
+            }
+
+            // Başlat
+            function init() {
+                initGardenCanvas();
+                buildHeart();
+                requestAnimationFrame(renderLoop);
+                startOpeningSequence();
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
